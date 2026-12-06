@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MPI PAUD: Petualangan Huruf, Cerita 3D Mario & Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ecfdf5;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       NAVIGASI UTAMA MPI (HEADER & TAB)
+       ========================================================= */
+    #mpiHeader {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(90deg, #14532d 0%, #15803d 50%, #166534 100%);
+      color: #ffffff;
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(20, 83, 45, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mpi-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mpi-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #facc15;
+      color: #78350f;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .mpi-title-wrap h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .mpi-title-wrap p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: #bbf7d0;
+      font-weight: 600;
+    }
+
+    .mpi-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .tab-btn.active {
+      background: #facc15;
+      color: #422006;
+      border-color: #ffffff;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .tab-btn.game-tab.active {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 3px 0 #991b1b;
+    }
+
+    /* KONTEN SECTION */
+    .mpi-section {
+      display: none;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .mpi-section.active {
+      display: block;
+    }
+
+    /* KARTU & KOMPONEN UMUM */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #dcfce7 100%);
+      border: 4px solid #22c55e;
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(22, 101, 52, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #14532d;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .btn-speak-pill {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      box-shadow: 0 4px 0 #0c4a6e;
+      white-space: nowrap;
+    }
+
+    .btn-speak-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #0c4a6e;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 3px solid #86efac;
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .info-card .icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #fef08a;
+      border: 3px solid #eab308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #14532d;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       MATERI BERJENJANG (LEVEL 0 - LEVEL 4 MAHIR)
+       ========================================================= */
+    .level-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .lvl-btn {
+      border: 3px solid #16a34a;
+      background: #ffffff;
+      color: #14532d;
+      border-radius: 16px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lvl-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #14532d;
+    }
+
+    .level-panel {
+      display: none;
+      background: #ffffff;
+      border: 4px solid #22c55e;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(20, 83, 45, 0.1);
+    }
+
+    .level-panel.active {
+      display: block;
+    }
+
+    .phonics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .phonics-tile {
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+      border: 3px solid #eab308;
+      border-radius: 20px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #ca8a04;
+      transition: transform 0.1s ease;
+    }
+
+    .phonics-tile:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #ca8a04;
+    }
+
+    .phonics-tile.consonant {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #3b82f6;
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+
+    .phonics-tile .big-char {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .phonics-tile .tile-emoji {
+      font-size: 1.8rem;
+      margin: 4px 0;
+    }
+
+    .phonics-tile .tile-word {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .syllable-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #f0fdf4;
+      border: 3px dashed #22c55e;
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .syl-part {
+      background: #ffffff;
+      border: 3px solid #0ea5e9;
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0369a1;
+      cursor: pointer;
+    }
+
+    .syl-result {
+      background: #facc15;
+      border: 3px solid #b45309;
+      border-radius: 18px;
+      padding: 10px 22px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #422006;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       VIDEO YOUTUBE EMBED
+       ========================================================= */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #15803d;
+      background: #0f172a;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* =========================================================
+       BUKU CERITA 3D MARIO & 7 KEBIASAAN ANAK INDONESIA HEBAT
+       ========================================================= */
+    .storybook-shell {
+      background: #ffffff;
+      border: 5px solid #f59e0b;
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.16);
+    }
+
+    .story-canvas-wrap {
+      width: 100%;
+      height: 310px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid #16a34a;
+      background: #bae6fd;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    #storyCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .story-page-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      border: 2px solid #eab308;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .story-heading {
+      margin: 4px 0 8px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #14532d;
+    }
+
+    .story-narration {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #1e293b;
+      font-weight: 600;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border-left: 5px solid #22c55e;
+    }
+
+    .story-word-focus {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #eff6ff;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 2px solid #93c5fd;
+    }
+
+    .story-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .story-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      box-shadow: 0 4px 0 #14532d;
+    }
+
+    .story-btn.prev {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 0 #1e3a8a;
+    }
+
+    .story-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================
+       SECTION GAME 3D FULL VIEWPORT
+       ========================================================= */
+    #sec-game {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    #gameApp {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 64px);
+      min-height: 520px;
+      overflow: hidden;
+      background-color: #166534;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #gameCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* HUD Atas Game */
+    #hud {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #16a34a;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #14532d;
+      box-shadow: 0 3px 0 rgba(20, 83, 45, 0.28);
+    }
+
+    .hud-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .btn-top {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+      box-shadow: 0 3px 0 #0c4a6e;
+    }
+
+    .btn-top:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0c4a6e;
+    }
+
+    .btn-top.sound {
+      background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+      box-shadow: 0 3px 0 #78350f;
+    }
+
+    .guide-card {
+      pointer-events: auto;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #15803d;
+      border-radius: 22px;
+      padding: 8px 14px;
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emoji-box {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      border: 3px solid #eab308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      box-shadow: 0 3px 0 #ca8a04;
+    }
+
+    .guide-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 2px;
+    }
+
+    .word-heading {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .guide-bubble {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Kontrol Bawah Game oleh Anak */
+    #controls {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+
+    .quick-choices {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: auto;
+    }
+
+    .quick-label {
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-letter {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 3px solid #ffffff;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.4);
+    }
+
+    .btn-letter:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.4);
+    }
+
+    .btn-letter.c0 { background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%); }
+    .btn-letter.c1 { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); }
+    .btn-letter.c2 { background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%); }
+
+    .nav-bar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      border: 4px solid #ffffff;
+      border-radius: 20px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-nav:active, .btn-nav.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.42);
+      filter: brightness(1.08);
+    }
+
+    .btn-back { background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%); }
+    .btn-forward { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); }
+    .btn-jump { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); padding: 12px 24px; font-size: 1.08rem; }
+    .btn-steer { background: linear-gradient(180deg, #06b6d4 0%, #0e7490 100%); padding: 11px 15px; font-size: 0.94rem; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(6, 78, 59, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .card-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 5px solid #22c55e;
+      border-radius: 28px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge-title {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #22c55e;
+      margin-bottom: 6px;
+    }
+
+    .main-title {
+      margin: 4px 0 8px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #14532d;
+      line-height: 1.2;
+    }
+
+    .desc-text {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    #playerNameInput {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f0fdf4;
+      border: 3px solid #22c55e;
+      border-radius: 16px;
+      outline: none;
+      text-align: center;
+    }
+
+    .btn-big-green {
+      width: 100%;
+      padding: 13px 18px;
+      border: 4px solid #ffffff;
+      border-radius: 20px;
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      box-shadow: 0 6px 0 #14532d;
+    }
+
+    .btn-big-green:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #14532d;
+    }
+
+    #winOverlay {
+      background: transparent;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    #winOverlay .card-modal {
+      pointer-events: auto;
+      margin-bottom: 6px;
+      padding: 16px 18px;
+      border-color: #facc15;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    #feedbackToast {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 25;
+      background: #ffffff;
+      border: 4px solid #22c55e;
+      border-radius: 22px;
+      padding: 12px 22px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #15803d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      #gameApp { height: calc(100vh - 96px); }
+      .story-canvas-wrap { height: 230px; }
+      .btn-nav { padding: 10px 12px; font-size: 0.88rem; border-radius: 16px; }
+      .btn-jump { padding: 10px 15px; font-size: 0.94rem; }
+      .btn-steer { padding: 9px 10px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       HEADER & NAVIGASI UTAMA MPI PAUD
+       ========================================================= -->
+  <header id="mpiHeader">
+    <div class="mpi-brand">
+      <div class="mpi-logo">🍄</div>
+      <div class="mpi-title-wrap">
+        <h1>MPI PAUD: Belajar Membaca &amp; Mario 3D</h1>
+        <p>Vokal • Konsonan • Suku Kata • 7 Kebiasaan Hebat • Game 3D</p>
+      </div>
+    </div>
+    <nav class="mpi-nav" aria-label="Menu Utama MPI">
+      <button class="tab-btn active" data-tab="sec-tujuan" type="button">🎯 Tujuan</button>
+      <button class="tab-btn" data-tab="sec-materi" type="button">📚 Materi Level 0–4</button>
+      <button class="tab-btn" data-tab="sec-video" type="button">🎬 Video Belajar</button>
+      <button class="tab-btn" data-tab="sec-cerita" type="button">📖 Cerita 3D Mario</button>
+      <button class="tab-btn game-tab" data-tab="sec-game" type="button">🎮 Game 3D</button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       BAGIAN 1: TUJUAN PEMBELAJARAN
+       ========================================================= -->
+  <section id="sec-tujuan" class="mpi-section active">
+    <div class="hero-banner">
+      <div style="flex: 1; min-width: 240px;">
+        <h2>🎯 Tujuan Pembelajaran PAUD</h2>
+        <p>
+          Media Pembelajaran Interaktif (MPI) ini dirancang ramah untuk anak PAUD yang belum bisa membaca melalui pendekatan <b>audio-visual</b>, cerita karakter 3D <b>Mario</b>, video lagu edukasi, dan permainan interaktif.
+        </p>
+      </div>
+      <button class="btn-speak-pill" type="button" onclick="window.mpiSpeak('Selamat datang di Media Pembelajaran Interaktif PAUD! Hari ini kita akan belajar mengenal huruf vokal, huruf konsonan, cara membaca kata dari level nol sampai mahir, dan meneladani tujuh kebiasaan anak Indonesia hebat bersama Mario!')">
+        🔊 Dengarkan Tujuan
+      </button>
+    </div>
+
+    <div class="grid-cards">
+      <div class="info-card">
+        <div class="icon-circle">🅰️</div>
+        <h3>1. Mengenal Huruf Vokal &amp; Konsonan</h3>
+        <p>Anak mampu mengenali bentuk dan bunyi huruf vokal (<b>A, I, U, E, O</b>) serta huruf konsonan sehari-hari melalui gambar benda nyata dan suara pemandu.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-circle">🧩</div>
+        <h3>2. Membaca Bertahap (Level 0 – Mahir)</h3>
+        <p>Anak berlatih menggabungkan bunyi huruf menjadi suku kata terbuka (<b>ba-bi-bu-be-bo</b>), kata dua suku kata (<b>BU-KU</b>), hingga kalimat sederhana.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-circle">🌟</div>
+        <h3>3. Karakter 7 Kebiasaan Hebat</h3>
+        <p>Meneladani tokoh <b>Mario</b> yang rajin bangun pagi, beribadah, olahraga, makan bergizi, gemar belajar membaca, bermasyarakat, dan tidur cepat.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon-circle">🎮</div>
+        <h3>4. Evaluasi Bermain Hutan &amp; Danau 3D</h3>
+        <p>Menguji pemahaman huruf awal dan huruf vokal melalui petualangan 3D seru yang melatih motorik, fokus, serta keberanian anak.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BAGIAN 2: MATERI BERJENJANG (LEVEL 0 SAMPAI LEVEL 4 MAHIR)
+       ========================================================= -->
+  <section id="sec-materi" class="mpi-section">
+    <div class="hero-banner">
+      <div style="flex: 1; min-width: 240px;">
+        <h2>📚 Materi Membaca Berjenjang (Level 0 – Mahir)</h2>
+        <p>Klik kartu huruf atau suku kata di bawah ini untuk mendengarkan bunyi pelafalannya secara langsung!</p>
+      </div>
+      <button class="btn-speak-pill" type="button" onclick="window.mpiSpeak('Pilih tingkatan belajar dari Level Nol mengenal huruf vokal, sampai Level Empat mahir membaca kalimat! Klik kartu untuk mendengar suaranya.')">
+        🔊 Panduan Materi
+      </button>
+    </div>
+
+    <div class="level-tabs">
+      <button class="lvl-btn active" data-lvl="lvl0" type="button">Level 0: Huruf Vokal</button>
+      <button class="lvl-btn" data-lvl="lvl1" type="button">Level 1: Huruf Konsonan</button>
+      <button class="lvl-btn" data-lvl="lvl2" type="button">Level 2: Suku Kata</button>
+      <button class="lvl-btn" data-lvl="lvl3" type="button">Level 3: Kata Sederhana</button>
+      <button class="lvl-btn" data-lvl="lvl4" type="button">Level 4: Mahir Membaca</button>
+    </div>
+
+    <!-- LEVEL 0: HURUF VOKAL -->
+    <div id="lvl0" class="level-panel active">
+      <h3 style="margin-top:0; color:#14532d;">Level 0: Mengenal 5 Huruf Vokal (A - I - U - E - O)</h3>
+      <p style="color:#475569; font-weight:600;">Sentuh setiap kartu vokal untuk mendengar bunyi huruf dan contoh bendanya:</p>
+      <div id="vowelGrid" class="phonics-grid"></div>
+    </div>
+
+    <!-- LEVEL 1: HURUF KONSONAN -->
+    <div id="lvl1" class="level-panel">
+      <h3 style="margin-top:0; color:#14532d;">Level 1: Mengenal Huruf Konsonan Sehari-hari</h3>
+      <p style="color:#475569; font-weight:600;">Sentuh kartu konsonan untuk mendengar bunyi awal kata di rumah dan di sekolah:</p>
+      <div id="consonantGrid" class="phonics-grid"></div>
+    </div>
+
+    <!-- LEVEL 2: SUKU KATA TERBUKA -->
+    <div id="lvl2" class="level-panel">
+      <h3 style="margin-top:0; color:#14532d;">Level 2: Merangkai Konsonan + Vokal Menjadi Suku Kata</h3>
+      <p style="color:#475569; font-weight:600;">Pilih huruf konsonan di bawah, lalu sentuh suku katanya untuk mengeja bunyi:</p>
+      <div id="sylSelector" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;"></div>
+      <div id="syllableDisplay" class="syllable-box"></div>
+    </div>
+
+    <!-- LEVEL 3: MEMBACA KATA DUA SUKU KATA -->
+    <div id="lvl3" class="level-panel">
+      <h3 style="margin-top:0; color:#14532d;">Level 3: Membaca Kata Sederhana (2 Suku Kata)</h3>
+      <p style="color:#475569; font-weight:600;">Klik kartu kata untuk mendengar cara mengeja suku kata lalu membaca kata utuhnya:</p>
+      <div id="wordLevel3Grid" class="grid-cards" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- LEVEL 4: MAHIR MEMBACA KATA BERAKHIRAN & KALIMAT PENDEK -->
+    <div id="lvl4" class="level-panel">
+      <h3 style="margin-top:0; color:#14532d;">Level 4 (Mahir): Membaca Kata Berakhiran &amp; Kalimat Pendek</h3>
+      <p style="color:#475569; font-weight:600;">Sentuh kalimat kebiasaan baik Mario di bawah ini untuk berlatih membaca lancar:</p>
+      <div id="sentenceLevel4Grid" class="grid-cards" style="margin-top:12px;"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BAGIAN 3: VIDEO PEMBELAJARAN YOUTUBE
+       ========================================================= -->
+  <section id="sec-video" class="mpi-section">
+    <div class="hero-banner">
+      <div style="flex: 1; min-width: 240px;">
+        <h2>🎬 Video Lagu &amp; Belajar Mengenal Huruf</h2>
+        <p>Tonton dan ikuti nyanyian serta pengenalan huruf bersama pendamping agar anak semakin semangat belajar membaca!</p>
+      </div>
+      <a href="https://www.youtube.com/watch?v=m3pl9w8jZsg" target="_blank" rel="noopener noreferrer" class="btn-speak-pill" style="text-decoration:none;">
+        ▶️ Buka di YouTube
+      </a>
+    </div>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube.com/embed/m3pl9w8jZsg?rel=0"
+        title="Video Pembelajaran Huruf PAUD"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BAGIAN 4: BUKU CERITA 3D MARIO & 7 KEBIASAAN ANAK INDONESIA HEBAT
+       ========================================================= -->
+  <section id="sec-cerita" class="mpi-section">
+    <div class="hero-banner">
+      <div style="flex: 1; min-width: 240px;">
+        <h2>📖 Buku Cerita 3D: Mario Anak Indonesia Hebat</h2>
+        <p>Ikuti kisah <b>Mario</b> yang selalu mengamalkan <b>7 Kebiasaan Anak Indonesia Hebat</b> serta rajin mengenal huruf dan membaca buku!</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button id="btnReadStoryPage" class="btn-speak-pill" type="button">
+          🔊 Bacakan Halaman Ini
+        </button>
+        <a href="https://canva.link/p3ygjn4qctv2vgi" target="_blank" rel="noopener noreferrer" class="btn-speak-pill" style="text-decoration:none; background:linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); box-shadow:0 4px 0 #4c1d95;">
+          🎨 Buka Buku Cerita Canva
+        </a>
+      </div>
+    </div>
+
+    <div class="storybook-shell">
+      <div class="story-canvas-wrap">
+        <canvas id="storyCanvas"></canvas>
+      </div>
+
+      <div id="storyPageBadge" class="story-page-badge">Halaman 1 / 8 • Kebiasaan 1: Bangun Pagi</div>
+      <h3 id="storyHeading" class="story-heading">1. Mario Rajin Bangun Pagi</h3>
+      <p id="storyNarration" class="story-narration">
+        Matahari pagi bersinar cerah di hutan 3D yang asri. Mario bangun pagi dengan senyum gembira, merapikan tempat tidurnya sendiri, dan menyapa huruf P untuk Pagi!
+      </p>
+
+      <div id="storyWordFocus" class="story-word-focus">
+        <span style="font-weight:900; color:#1e3a8a;">🔤 Ayo Baca Kata Hari Ini:</span>
+        <button id="btnStoryWord1" class="syl-part" style="font-size:1.05rem; padding:6px 14px;" type="button">PA - GI</button>
+        <button id="btnStoryWord2" class="syl-result" style="font-size:1.05rem; padding:6px 14px;" type="button">PAGI ☀️</button>
+      </div>
+
+      <div class="story-nav-row">
+        <button id="btnPrevPage" class="story-btn prev" type="button">⬅️ Halaman Sebelumnya</button>
+        <span id="storyDots" style="font-weight:900; color:#14532d; font-size:0.95rem;">1 dari 8</span>
+        <button id="btnNextPage" class="story-btn" type="button">Halaman Berikutnya ➡️</button>
+      </div>
+
+      <!-- Tautan & Pratinjau Buku Cerita Canva Terintegrasi -->
+      <div style="margin-top:16px; padding:14px 16px; background:linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border:3px solid #8b5cf6; border-radius:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="flex:1; min-width:220px;">
+          <div style="font-weight:900; color:#4c1d95; font-size:0.98rem; margin-bottom:3px;">📚 Versi Buku Cerita Digital Canva</div>
+          <div style="font-size:0.85rem; color:#334155; font-weight:600; line-height:1.4;">
+            Ingin membaca versi buku cerita bergambar di Canva bersama anak? Klik tombol di samping untuk membukanya langsung!
+          </div>
+        </div>
+        <a href="https://canva.link/p3ygjn4qctv2vgi" target="_blank" rel="noopener noreferrer" class="story-btn" style="text-decoration:none; background:linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); box-shadow:0 4px 0 #4c1d95; white-space:nowrap;">
+          🔗 Buka di Canva
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BAGIAN 5: GAME PETUALANGAN HURUF PAUD 3D (KODE LENGKAP TERAKHIR)
+       ========================================================= -->
+  <section id="sec-game" class="mpi-section">
+    <div id="gameApp">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- HUD Atas -->
+      <div id="hud" class="hidden">
+        <div class="hud-row">
+          <div class="badges">
+            <div class="pill">🧒 <span id="hudName">Budi</span></div>
+            <div class="pill">⭐ <span id="hudScore">0</span></div>
+            <div class="pill">🌲 <span id="hudStep">1 / 19</span></div>
+          </div>
+          <div class="hud-btns">
+            <button id="btnRepeatVoice" class="btn-top" type="button">🔊 Dengar Pemandu</button>
+            <button id="btnToggleAudio" class="btn-top sound" type="button">🎵 Suara: ON</button>
+          </div>
+        </div>
+
+        <div class="guide-card">
+          <div id="clueEmoji" class="emoji-box">🪑</div>
+          <div class="guide-info">
+            <div id="stageBadge" class="stage-pill">Tantangan 1: Sundul Kotak Hutan (1/3)</div>
+            <div id="wordTitle" class="word-heading">Benda: KURSI — Cari Huruf "K"!</div>
+            <div id="guideText" class="guide-bubble">Ayo tekan Maju dan Lompat untuk menyundul kotak huruf K!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="feedbackToast" class="hidden">Hebat Sekali! ⭐</div>
+
+      <!-- Kontrol Bawah Penuh oleh Anak -->
+      <div id="controls" class="hidden">
+        <div class="quick-choices">
+          <span class="quick-label">Pilih Cepat:</span>
+          <button id="btnChoice0" class="btn-letter c0" type="button">K</button>
+          <button id="btnChoice1" class="btn-letter c1" type="button">B</button>
+          <button id="btnChoice2" class="btn-letter c2" type="button">M</button>
+        </div>
+
+        <!-- Kontrol Darat (Maju, Mundur, Lompat) -->
+        <div id="landControls" class="nav-bar">
+          <div class="nav-group">
+            <button id="btnBack" class="btn-nav btn-back" type="button">⬅️ MUNDUR</button>
+            <button id="btnForward" class="btn-nav btn-forward" type="button">MAJU ➡️</button>
+          </div>
+          <button id="btnJump" class="btn-nav btn-jump" type="button">⬆️ LOMPAT</button>
+        </div>
+
+        <!-- Kontrol Danau (Mundur, Maju, Belok Atas/Kiri, Belok Bawah/Kanan) -->
+        <div id="lakeControls" class="nav-bar hidden">
+          <div class="nav-group">
+            <button id="btnBoatBack" class="btn-nav btn-back" type="button">⬅️ MUNDUR</button>
+            <button id="btnBoatFwd" class="btn-nav btn-forward" type="button">MAJU ➡️</button>
+          </div>
+          <div class="nav-group">
+            <button id="btnSteerUp" class="btn-nav btn-steer" type="button">⬆️ BELOK ATAS</button>
+            <button id="btnSteerDown" class="btn-nav btn-steer" type="button">⬇️ BELOK BAWAH</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layar Awal Input Nama -->
+      <div id="startOverlay" class="overlay">
+        <div class="card-modal">
+          <div class="badge-title">🌲 PETUALANGAN HUTAN 3D ANAK PAUD</div>
+          <h1 class="main-title">Petualangan Huruf PAUD</h1>
+          <p class="desc-text">
+            Gerakkan sendiri karaktermu menyusuri hutan 3D yang asri! Gunakan tombol <b>Maju</b>, <b>Mundur</b>, dan <b>Lompat</b> untuk menyelesaikan tantangan huruf, lalu dayung perahumu berbelok di Danau Vokal!
+          </p>
+          <div class="input-group">
+            <label class="input-label" for="playerNameInput">Nama Petualang Kecil:</label>
+            <input id="playerNameInput" type="text" maxlength="18" value="Budi" placeholder="Ketik nama anak..." />
+          </div>
+          <button id="btnStart" class="btn-big-green" type="button">AYO MULAI! 🚀</button>
+        </div>
+      </div>
+
+      <!-- Layar Kemenangan Podium Juara 1 -->
+      <div id="winOverlay" class="overlay hidden">
+        <div class="card-modal">
+          <div class="badge-title">🏆 JUARA 1 PETUALANGAN HUTAN</div>
+          <h2 id="winHeading" class="main-title">Selamat Juara 1, Budi!</h2>
+          <p id="winSubtext" class="desc-text">Hebat sekali! Kamu berhasil menyelesaikan semua tantangan hutan dan naik ke Podium Juara 1!</p>
+          <button id="btnRestart" class="btn-big-green" type="button">Main Lagi 🔄</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================================
+      // A. SISTEM SUARA PEMANDU UMUM MPI (TEXT-TO-SPEECH)
+      // ==========================================================
+      var indonesianVoice = null;
+      function loadVoices() {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          var voices = window.speechSynthesis.getVoices();
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('id') !== -1) {
+              indonesianVoice = voices[i];
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      window.mpiSpeak = function (text) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'id-ID';
+          if (indonesianVoice) u.voice = indonesianVoice;
+          u.pitch = 1.12;
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      };
+
+      // ==========================================================
+      // B. NAVIGASI TAB UTAMA MPI
+      // ==========================================================
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var sections = document.querySelectorAll('.mpi-section');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) { b.classList.remove('active'); });
+          sections.forEach(function (s) { s.classList.remove('active'); });
+
+          btn.classList.add('active');
+          var sec = document.getElementById(targetId);
+          if (sec) sec.classList.add('active');
+
+          if (targetId === 'sec-cerita') {
+            resizeStoryCanvas();
+            drawStoryPage(storyIdx);
+          } else if (targetId === 'sec-game') {
+            resizeGameCanvas();
+          }
+        });
+      });
+
+      // ==========================================================
+      // C. DATA & INTERAKSI MATERI BERJENJANG (LEVEL 0 - LEVEL 4)
+      // ==========================================================
+      var lvlBtns = document.querySelectorAll('.lvl-btn');
+      var lvlPanels = document.querySelectorAll('.level-panel');
+      lvlBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetLvl = btn.getAttribute('data-lvl');
+          lvlBtns.forEach(function (b) { b.classList.remove('active'); });
+          lvlPanels.forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          document.getElementById(targetLvl).classList.add('active');
+        });
+      });
+
+      // Level 0: Vokal
+      var VOWELS = [
+        { char: 'A a', emoji: '🍎', word: 'Apel', say: 'Huruf A... A... Apel!' },
+        { char: 'I i', emoji: '🐟', word: 'Ikan', say: 'Huruf I... I... Ikan!' },
+        { char: 'U u', emoji: '🐍', word: 'Ular', say: 'Huruf U... U... Ular!' },
+        { char: 'E e', emoji: '🦅', word: 'Elang', say: 'Huruf E... E... Elang!' },
+        { char: 'O o', emoji: '🦧', word: 'Orangutan', say: 'Huruf O... O... Orangutan!' }
+      ];
+      var vowelGrid = document.getElementById('vowelGrid');
+      VOWELS.forEach(function (v) {
+        var tile = document.createElement('div');
+        tile.className = 'phonics-tile';
+        tile.innerHTML = '<div class="big-char">' + v.char + '</div><div class="tile-emoji">' + v.emoji + '</div><div class="tile-word">' + v.word + '</div>';
+        tile.addEventListener('click', function () { window.mpiSpeak(v.say); });
+        vowelGrid.appendChild(tile);
+      });
+
+      // Level 1: Konsonan
+      var CONSONANTS = [
+        { char: 'B b', emoji: '📖', word: 'Buku', say: 'Huruf B... B... Buku!' },
+        { char: 'C c', emoji: '🌶️', word: 'Cabai', say: 'Huruf C... C... Cabai!' },
+        { char: 'D d', emoji: '🎲', word: 'Dadu', say: 'Huruf D... D... Dadu!' },
+        { char: 'G g', emoji: '🥛', word: 'Gelas', say: 'Huruf G... G... Gelas!' },
+        { char: 'J j', emoji: '🍊', word: 'Jeruk', say: 'Huruf J... J... Jeruk!' },
+        { char: 'K k', emoji: '🪑', word: 'Kursi', say: 'Huruf K... K... Kursi!' },
+        { char: 'L l', emoji: '💡', word: 'Lampu', say: 'Huruf L... L... Lampu!' },
+        { char: 'M m', emoji: '🪵', word: 'Meja', say: 'Huruf M... M... Meja!' },
+        { char: 'N n', emoji: '🍍', word: 'Nanas', say: 'Huruf N... N... Nanas!' },
+        { char: 'P p', emoji: '🚪', word: 'Pintu', say: 'Huruf P... P... Pintu!' },
+        { char: 'R r', emoji: '🛞', word: 'Roda', say: 'Huruf R... R... Roda!' },
+        { char: 'S s', emoji: '👟', word: 'Sepatu', say: 'Huruf S... S... Sepatu!' },
+        { char: 'T t', emoji: '🧢', word: 'Topi', say: 'Huruf T... T... Topi!' },
+        { char: 'W w', emoji: '🥕', word: 'Wortel', say: 'Huruf W... W... Wortel!' },
+        { char: 'Y y', emoji: '🪀', word: 'Yoyo', say: 'Huruf Y... Y... Yoyo!' }
+      ];
+      var consonantGrid = document.getElementById('consonantGrid');
+      CONSONANTS.forEach(function (c) {
+        var tile = document.createElement('div');
+        tile.className = 'phonics-tile consonant';
+        tile.innerHTML = '<div class="big-char">' + c.char + '</div><div class="tile-emoji">' + c.emoji + '</div><div class="tile-word">' + c.word + '</div>';
+        tile.addEventListener('click', function () { window.mpiSpeak(c.say); });
+        consonantGrid.appendChild(tile);
+      });
+
+      // Level 2: Suku Kata Terbuka
+      var SYL_BASES = ['B', 'C', 'D', 'K', 'L', 'M', 'P', 'R', 'S', 'T'];
+      var sylSelector = document.getElementById('sylSelector');
+      var syllableDisplay = document.getElementById('syllableDisplay');
+
+      function renderSyllables(cons) {
+        syllableDisplay.innerHTML = '';
+        var vowels = ['A', 'I', 'U', 'E', 'O'];
+        vowels.forEach(function (v) {
+          var syl = cons + v;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'syl-result';
+          btn.textContent = cons + ' + ' + v + ' = ' + syl;
+          btn.addEventListener('click', function () {
+            window.mpiSpeak(cons + '... ' + v + '... dibaca ' + syl.toLowerCase() + '!');
+          });
+          syllableDisplay.appendChild(btn);
+        });
+      }
+
+      SYL_BASES.forEach(function (base, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lvl-btn' + (i === 0 ? ' active' : '');
+        b.textContent = 'Huruf ' + base;
+        b.addEventListener('click', function () {
+          sylSelector.querySelectorAll('.lvl-btn').forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          renderSyllables(base);
+          window.mpiSpeak('Ayo gabungkan huruf ' + base + ' dengan huruf vokal!');
+        });
+        sylSelector.appendChild(b);
+      });
+      renderSyllables('B');
+
+      // Level 3: Kata Sederhana 2 Suku Kata
+      var LEVEL3_WORDS = [
+        { emoji: '📖', parts: 'BU - KU', full: 'BUKU', say: 'Bu... Ku... dibaca Buku!' },
+        { emoji: '⚽', parts: 'BO - LA', full: 'BOLA', say: 'Bo... La... dibaca Bola!' },
+        { emoji: '🪵', parts: 'ME - JA', full: 'MEJA', say: 'Me... Ja... dibaca Meja!' },
+        { emoji: '🛞', parts: 'RO - DA', full: 'RODA', say: 'Ro... Da... dibaca Roda!' },
+        { emoji: '🧢', parts: 'TO - PI', full: 'TOPI', say: 'To... Pi... dibaca Topi!' },
+        { emoji: '🍎', parts: 'A - PEL', full: 'APEL', say: 'A... Pel... dibaca Apel!' }
+      ];
+      var wordLevel3Grid = document.getElementById('wordLevel3Grid');
+      LEVEL3_WORDS.forEach(function (item) {
+        var card = document.createElement('div');
+        card.className = 'info-card';
+        card.style.cursor = 'pointer';
+        card.style.textAlign = 'center';
+        card.innerHTML =
+          '<div style="font-size:2.6rem;">' + item.emoji + '</div>' +
+          '<div style="font-size:1.1rem; font-weight:800; color:#0369a1; margin:4px 0;">' + item.parts + '</div>' +
+          '<div style="font-size:1.45rem; font-weight:900; color:#14532d; background:#fef08a; border-radius:12px; padding:4px 10px;">' + item.full + '</div>';
+        card.addEventListener('click', function () { window.mpiSpeak(item.say); });
+        wordLevel3Grid.appendChild(card);
+      });
+
+      // Level 4: Mahir Membaca Kata Berakhiran & Kalimat Pendek
+      var LEVEL4_SENTENCES = [
+        { emoji: '🌅', text: 'MA-RI-O BA-NGUN PA-GI', full: 'Mario bangun pagi.', say: 'Ma-ri-o ba-ngun pa-gi. Mario bangun pagi!' },
+        { emoji: '📖', text: 'MA-RI-O RA-JIN MEM-BA-CA', full: 'Mario rajin membaca.', say: 'Ma-ri-o ra-jin mem-ba-ca. Mario rajin membaca!' },
+        { emoji: '🥗', text: 'MA-KAN SA-YUR DAN BU-AH', full: 'Makan sayur dan buah.', say: 'Ma-kan sa-yur dan bu-ah. Makan sayur dan buah!' },
+        { emoji: '🤝', text: 'MA-RI-O SU-KA ME-NO-LONG', full: 'Mario suka menolong.', say: 'Ma-ri-o su-ka me-no-long. Mario suka menolong!' }
+      ];
+      var sentenceLevel4Grid = document.getElementById('sentenceLevel4Grid');
+      LEVEL4_SENTENCES.forEach(function (s) {
+        var card = document.createElement('div');
+        card.className = 'info-card';
+        card.style.cursor = 'pointer';
+        card.innerHTML =
+          '<div style="font-size:2.3rem; margin-bottom:6px;">' + s.emoji + '</div>' +
+          '<div style="font-size:0.95rem; font-weight:800; color:#1d4ed8; margin-bottom:4px;">' + s.text + '</div>' +
+          '<div style="font-size:1.15rem; font-weight:900; color:#14532d;">"' + s.full + '"</div>';
+        card.addEventListener('click', function () { window.mpiSpeak(s.say); });
+        sentenceLevel4Grid.appendChild(card);
+      });
+
+      // ==========================================================
+      // D. BUKU CERITA 3D KONSISTEN: MARIO & 7 KEBIASAAN HEBAT
+      // ==========================================================
+      var STORY_PAGES = [
+        {
+          badge: 'Halaman 1 / 8 • Kebiasaan 1: Bangun Pagi',
+          title: '1. Mario Rajin Bangun Pagi',
+          narration: 'Kukuruyuk! Matahari pagi bersinar hangat di bukit hutan 3D. Mario selalu bangun pagi dengan gembira, merapikan selimutnya, dan menyapa huruf P untuk Pagi!',
+          syllable: 'PA - GI',
+          word: 'PAGI ☀️',
+          scene: 'wake'
+        },
+        {
+          badge: 'Halaman 2 / 8 • Kebiasaan 2: Beribadah',
+          title: '2. Mario Taat Beribadah & Berdoa',
+          narration: 'Setelah mandi bersih, Mario berdoa dengan khusyuk mengucap syukur kepada Tuhan sebelum memulai hari. Mario mengenal huruf D untuk Doa!',
+          syllable: 'DO - A',
+          word: 'DOA 🙏',
+          scene: 'pray'
+        },
+        {
+          badge: 'Halaman 3 / 8 • Kebiasaan 3: Gemar Berolahraga',
+          title: '3. Mario Rajin Berolahraga',
+          narration: 'Di taman hutan yang segar, Mario melompat-lompat dan berlari kecil agar tubuhnya kuat dan sehat. Mario mengenal huruf L untuk Lari!',
+          syllable: 'LA - RI',
+          word: 'LARI 🏃',
+          scene: 'sport'
+        },
+        {
+          badge: 'Halaman 4 / 8 • Kebiasaan 4: Makan Sehat & Bergizi',
+          title: '4. Mario Makan Sehat & Bergizi',
+          narration: 'Mario makan nasi, sayur hijau, buah apel merah, dan minum susu hangat supaya otak cerdas dan bertenaga. Mario membaca kata A-PEL dan SU-SU!',
+          syllable: 'A - PEL',
+          word: 'APEL 🍎',
+          scene: 'eat'
+        },
+        {
+          badge: 'Halaman 5 / 8 • Kebiasaan 5: Gemar Belajar Mengenal Huruf',
+          title: '5. Mario Gemar Belajar Mengenal Huruf',
+          narration: 'Di meja belajarnya yang rapi, Mario rajin menunjuk huruf vokal A, I, U, E, O dan huruf konsonan pada kartu bergambar. Mario senang sekali mengenal huruf!',
+          syllable: 'HU - RUF',
+          word: 'HURUF 🔤',
+          scene: 'letters'
+        },
+        {
+          badge: 'Halaman 6 / 8 • Kebiasaan 5: Rajin Membaca Buku',
+          title: '6. Mario Rajin Membaca Setiap Hari',
+          narration: 'Setiap hari Mario membuka buku cerita bergambar dan mengeja suku kata dengan suara jelas: BU - KU... BUKU! Membaca membuat Mario tahu banyak hal!',
+          syllable: 'BU - KU',
+          word: 'BUKU 📖',
+          scene: 'read'
+        },
+        {
+          badge: 'Halaman 7 / 8 • Kebiasaan 6: Bermasyarakat',
+          title: '7. Mario Ramah & Suka Bermasyarakat',
+          narration: 'Saat bermain bersama teman-teman di lingkungan rumah, Mario ramah, berbagi mainan, dan suka menolong teman. Mario membaca kata TE-MAN!',
+          syllable: 'TE - MAN',
+          word: 'TEMAN 🤝',
+          scene: 'social'
+        },
+        {
+          badge: 'Halaman 8 / 8 • Kebiasaan 7: Tidur Cepat',
+          title: '8. Mario Tidur Cepat di Malam Hari',
+          narration: 'Saat bulan dan bintang bersinar, Mario menggosok gigi lalu tidur cepat agar besok pagi bangun segar kembali. Ayo kita ikuti 7 kebiasaan Mario lalu main Game 3D!',
+          syllable: 'TI - DUR',
+          word: 'TIDUR 🌙',
+          scene: 'sleep'
+        }
+      ];
+
+      var storyIdx = 0;
+      var storyCanvas = document.getElementById('storyCanvas');
+      var sCtx = storyCanvas.getContext('2d');
+
+      function resizeStoryCanvas() {
+        var rect = storyCanvas.parentElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          storyCanvas.width = rect.width;
+          storyCanvas.height = rect.height;
+        }
+      }
+
+      // Gambar karakter Mario 3D yang konsisten di seluruh halaman buku cerita
+      function drawConsistentMario3D(ctx2, x, y, scale, pose) {
+        ctx2.save();
+        ctx2.translate(x, y);
+        ctx2.scale(scale, scale);
+
+        // Bayangan 3D di lantai
+        ctx2.fillStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx2.beginPath();
+        ctx2.ellipse(0, 4, 30, 8, 0, 0, Math.PI * 2);
+        ctx2.fill();
+
+        // Sepatu coklat
+        ctx2.fillStyle = '#78350f';
+        ctx2.beginPath();
+        ctx2.roundRect(-20, -10, 17, 11, 5);
+        ctx2.roundRect(4, -10, 17, 11, 5);
+        ctx2.fill();
+
+        // Celana overal biru
+        ctx2.fillStyle = '#1d4ed8';
+        ctx2.beginPath();
+        ctx2.roundRect(-18, -46, 36, 36, 9);
+        ctx2.fill();
+
+        // Kaos merah lengan panjang khas Mario
+        ctx2.fillStyle = '#dc2626';
+        ctx2.beginPath();
+        ctx2.roundRect(-22, -64, 44, 24, 10);
+        ctx2.fill();
+
+        // Bagian dada overal biru + 2 kancing emas 3D
+        ctx2.fillStyle = '#2563eb';
+        ctx2.beginPath();
+        ctx2.roundRect(-14, -56, 28, 22, 6);
+        ctx2.fill();
+        ctx2.fillStyle = '#facc15';
+        ctx2.beginPath();
+        ctx2.arc(-8, -48, 3.2, 0, Math.PI * 2);
+        ctx2.arc(8, -48, 3.2, 0, Math.PI * 2);
+        ctx2.fill();
+
+        // Tangan bersarung putih sesuai pose
+        ctx2.fillStyle = '#ffffff';
+        ctx2.strokeStyle = '#cbd5e1';
+        ctx2.lineWidth = 2;
+        if (pose === 'sport') {
+          ctx2.beginPath();
+          ctx2.arc(-28, -74, 8, 0, Math.PI * 2);
+          ctx2.arc(28, -74, 8, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.stroke();
+        } else if (pose === 'pray') {
+          ctx2.beginPath();
+          ctx2.arc(0, -48, 9, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.stroke();
+        } else {
+          ctx2.beginPath();
+          ctx2.arc(-26, -46, 7.5, 0, Math.PI * 2);
+          ctx2.arc(26, -46, 7.5, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.stroke();
+        }
+
+        // Kepala bulat 3D dengan shading hangat
+        var headGrad = ctx2.createRadialGradient(-6, -88, 4, 0, -82, 24);
+        headGrad.addColorStop(0, '#fef3c7');
+        headGrad.addColorStop(1, '#fcd34d');
+        ctx2.fillStyle = headGrad;
+        ctx2.beginPath();
+        ctx2.arc(0, -82, 22, 0, Math.PI * 2);
+        ctx2.fill();
+
+        // Topi merah khas Mario dengan lingkaran huruf M
+        ctx2.fillStyle = '#dc2626';
+        ctx2.beginPath();
+        ctx2.arc(0, -88, 22, Math.PI, 0);
+        ctx2.fill();
+        ctx2.beginPath();
+        ctx2.roundRect(-22, -91, 48, 7, 4);
+        ctx2.fill();
+
+        ctx2.fillStyle = '#ffffff';
+        ctx2.beginPath();
+        ctx2.arc(2, -98, 7.5, 0, Math.PI * 2);
+        ctx2.fill();
+        ctx2.fillStyle = '#dc2626';
+        ctx2.font = '900 10px Segoe UI, sans-serif';
+        ctx2.textAlign = 'center';
+        ctx2.textBaseline = 'middle';
+        ctx2.fillText('M', 2, -98);
+
+        // Mata & Senyum ramah anak
+        if (pose === 'sleep' || pose === 'pray') {
+          ctx2.strokeStyle = '#1e293b';
+          ctx2.lineWidth = 2.5;
+          ctx2.beginPath();
+          ctx2.arc(-7, -81, 4, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx2.stroke();
+          ctx2.beginPath();
+          ctx2.arc(7, -81, 4, 0.1 * Math.PI, 0.9 * Math.PI);
+          ctx2.stroke();
+        } else {
+          ctx2.fillStyle = '#0f172a';
+          ctx2.beginPath();
+          ctx2.arc(-7, -82, 3, 0, Math.PI * 2);
+          ctx2.arc(7, -82, 3, 0, Math.PI * 2);
+          ctx2.fill();
+        }
+
+        ctx2.strokeStyle = '#9a3412';
+        ctx2.lineWidth = 2.5;
+        ctx2.beginPath();
+        ctx2.arc(0, -75, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx2.stroke();
+
+        ctx2.restore();
+      }
+
+      function drawStoryPage(idx) {
+        resizeStoryCanvas();
+        var w = storyCanvas.width;
+        var h = storyCanvas.height;
+        var page = STORY_PAGES[idx];
+
+        sCtx.clearRect(0, 0, w, h);
+        var floorY = h * 0.78;
+
+        // Latar 3D sesuai adegan
+        if (page.scene === 'sleep') {
+          var night = sCtx.createLinearGradient(0, 0, 0, floorY);
+          night.addColorStop(0, '#0f172a');
+          night.addColorStop(1, '#1e3a8a');
+          sCtx.fillStyle = night;
+          sCtx.fillRect(0, 0, w, floorY);
+
+          // Bulan sabit & bintang
+          sCtx.fillStyle = '#fef08a';
+          sCtx.beginPath();
+          sCtx.arc(w * 0.82, h * 0.22, 26, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.fillStyle = '#0f172a';
+          sCtx.beginPath();
+          sCtx.arc(w * 0.82 + 10, h * 0.22 - 6, 22, 0, Math.PI * 2);
+          sCtx.fill();
+        } else {
+          var day = sCtx.createLinearGradient(0, 0, 0, floorY);
+          day.addColorStop(0, '#38bdf8');
+          day.addColorStop(0.65, '#bae6fd');
+          day.addColorStop(1, '#dcfce7');
+          sCtx.fillStyle = day;
+          sCtx.fillRect(0, 0, w, floorY);
+
+          // Matahari & Bukit 3D hijau
+          sCtx.fillStyle = '#facc15';
+          sCtx.beginPath();
+          sCtx.arc(w * 0.85, h * 0.18, 28, 0, Math.PI * 2);
+          sCtx.fill();
+
+          sCtx.fillStyle = '#4ade80';
+          sCtx.beginPath();
+          sCtx.arc(w * 0.22, floorY, 130, Math.PI, 0);
+          sCtx.arc(w * 0.76, floorY, 150, Math.PI, 0);
+          sCtx.fill();
+        }
+
+        // Lantai 3D
+        sCtx.fillStyle = page.scene === 'sleep' ? '#334155' : '#16a34a';
+        sCtx.fillRect(0, floorY, w, h - floorY);
+
+        // Properti Visual Adegan 3D
+        var cx = w * 0.44;
+        if (page.scene === 'wake') {
+          // Tempat tidur rapi & jendela pagi
+          sCtx.fillStyle = '#f59e0b';
+          sCtx.beginPath();
+          sCtx.roundRect(cx + 75, floorY - 54, 115, 54, 12);
+          sCtx.fill();
+          sCtx.fillStyle = '#ffffff';
+          sCtx.beginPath();
+          sCtx.roundRect(cx + 82, floorY - 64, 34, 16, 6);
+          sCtx.fill();
+          drawConsistentMario3D(sCtx, cx, floorY, 1.15, 'happy');
+        } else if (page.scene === 'pray') {
+          // Sajadah / karpet doa
+          sCtx.fillStyle = '#10b981';
+          sCtx.beginPath();
+          sCtx.roundRect(cx - 52, floorY - 6, 104, 14, 6);
+          sCtx.fill();
+          drawConsistentMario3D(sCtx, cx, floorY - 4, 1.15, 'pray');
+        } else if (page.scene === 'sport') {
+          // Bola & lompatan ceria
+          sCtx.font = '44px sans-serif';
+          sCtx.fillText('⚽', cx + 85, floorY - 22);
+          drawConsistentMario3D(sCtx, cx, floorY - 24, 1.15, 'sport');
+        } else if (page.scene === 'eat') {
+          // Meja makanan sehat 3D
+          sCtx.fillStyle = '#92400e';
+          sCtx.beginPath();
+          sCtx.roundRect(cx + 68, floorY - 48, 120, 48, 10);
+          sCtx.fill();
+          sCtx.font = '34px sans-serif';
+          sCtx.fillText('🍎🥗🥛', cx + 76, floorY - 54);
+          drawConsistentMario3D(sCtx, cx, floorY, 1.15, 'happy');
+        } else if (page.scene === 'letters') {
+          // Papan Kartu Huruf Vokal A I U E O
+          sCtx.fillStyle = '#ffffff';
+          sCtx.strokeStyle = '#2563eb';
+          sCtx.lineWidth = 4;
+          sCtx.beginPath();
+          sCtx.roundRect(cx + 62, floorY - 125, 165, 95, 16);
+          sCtx.fill();
+          sCtx.stroke();
+          sCtx.fillStyle = '#dc2626';
+          sCtx.font = '900 26px Segoe UI, sans-serif';
+          sCtx.fillText('A  I  U  E  O', cx + 76, floorY - 70);
+          drawConsistentMario3D(sCtx, cx, floorY, 1.15, 'sport');
+        } else if (page.scene === 'read') {
+          // Buku cerita terbuka di tangan
+          drawConsistentMario3D(sCtx, cx, floorY, 1.15, 'happy');
+          sCtx.fillStyle = '#fef08a';
+          sCtx.strokeStyle = '#b45309';
+          sCtx.lineWidth = 3;
+          sCtx.beginPath();
+          sCtx.roundRect(cx - 24, floorY - 62, 48, 30, 6);
+          sCtx.fill();
+          sCtx.stroke();
+          sCtx.fillStyle = '#0f172a';
+          sCtx.font = '900 11px Segoe UI, sans-serif';
+          sCtx.fillText('BUKU', cx - 15, floorY - 44);
+        } else if (page.scene === 'social') {
+          // Mario & Teman bermain bersama
+          drawConsistentMario3D(sCtx, cx - 25, floorY, 1.12, 'sport');
+          sCtx.font = '56px sans-serif';
+          sCtx.fillText('👧🤝', cx + 52, floorY - 16);
+        } else if (page.scene === 'sleep') {
+          // Tempat tidur malam & Zzz
+          sCtx.fillStyle = '#60a5fa';
+          sCtx.beginPath();
+          sCtx.roundRect(cx - 55, floorY - 52, 140, 52, 14);
+          sCtx.fill();
+          drawConsistentMario3D(sCtx, cx, floorY - 22, 1.05, 'sleep');
+          sCtx.fillStyle = '#fef08a';
+          sCtx.font = '900 22px Segoe UI, sans-serif';
+          sCtx.fillText('Zzz... 🌙', cx + 45, floorY - 95);
+        }
+      }
+
+      function updateStoryUI() {
+        var page = STORY_PAGES[storyIdx];
+        document.getElementById('storyPageBadge').textContent = page.badge;
+        document.getElementById('storyHeading').textContent = page.title;
+        document.getElementById('storyNarration').textContent = page.narration;
+        document.getElementById('btnStoryWord1').textContent = page.syllable;
+        document.getElementById('btnStoryWord2').textContent = page.word;
+        document.getElementById('storyDots').textContent = (storyIdx + 1) + ' dari ' + STORY_PAGES.length;
+
+        document.getElementById('btnPrevPage').disabled = (storyIdx === 0);
+        document.getElementById('btnNextPage').textContent =
+          storyIdx === STORY_PAGES.length - 1 ? '🎮 Lanjut ke Game 3D!' : 'Halaman Berikutnya ➡️';
+
+        drawStoryPage(storyIdx);
+      }
+
+      document.getElementById('btnReadStoryPage').addEventListener('click', function () {
+        var p = STORY_PAGES[storyIdx];
+        window.mpiSpeak(p.title + '. ' + p.narration);
+      });
+
+      document.getElementById('btnStoryWord1').addEventListener('click', function () {
+        var p = STORY_PAGES[storyIdx];
+        window.mpiSpeak(p.syllable.replace('-', ' '));
+      });
+
+      document.getElementById('btnStoryWord2').addEventListener('click', function () {
+        var p = STORY_PAGES[storyIdx];
+        window.mpiSpeak(p.word);
+      });
+
+      document.getElementById('btnPrevPage').addEventListener('click', function () {
+        if (storyIdx > 0) {
+          storyIdx--;
+          updateStoryUI();
+          var p = STORY_PAGES[storyIdx];
+          window.mpiSpeak(p.title + '. ' + p.narration);
+        }
+      });
+
+      document.getElementById('btnNextPage').addEventListener('click', function () {
+        if (storyIdx < STORY_PAGES.length - 1) {
+          storyIdx++;
+          updateStoryUI();
+          var p = STORY_PAGES[storyIdx];
+          window.mpiSpeak(p.title + '. ' + p.narration);
+        } else {
+          // Langsung arahkan ke Tab Game 3D
+          document.querySelector('.tab-btn[data-tab="sec-game"]').click();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (document.getElementById('sec-cerita').classList.contains('active')) {
+          drawStoryPage(storyIdx);
+        }
+      });
+
+      // ==========================================================
+      // E. GAME PETUALANGAN HURUF PAUD 3D (VERSI LENGKAP TERAKHIR)
+      // ==========================================================
+      var QUESTIONS = [
+        // Tantangan 1: Sundul Kotak Kayu Hutan (3 Soal)
+        {
+          stage: 1,
+          stageTitle: 'Tantangan 1: Sundul Kotak Hutan (1/3)',
+          word: 'KURSI',
+          emoji: '🪑',
+          answer: 'K',
+          choices: ['K', 'B', 'M'],
+          voice: 'Halo {NAME}! Ayo tekan maju ke bawah kotak, lalu lompat dan sundul huruf awal dari kata... K... K... Kursi!'
+        },
+        {
+          stage: 1,
+          stageTitle: 'Tantangan 1: Sundul Kotak Hutan (2/3)',
+          word: 'MEJA',
+          emoji: '🪵',
+          answer: 'M',
+          choices: ['P', 'M', 'G'],
+          voice: 'Pintar sekali {NAME}! Sekarang berjalan maju dan sundul huruf awal dari kata... M... M... Meja!'
+        },
+        {
+          stage: 1,
+          stageTitle: 'Tantangan 1: Sundul Kotak Hutan (3/3)',
+          word: 'GELAS',
+          emoji: '🥛',
+          answer: 'G',
+          choices: ['K', 'S', 'G'],
+          voice: 'Hebat {NAME}! Satu kotak lagi di hutan ini. Benda untuk minum air... G... G... Gelas! Lompat dan sundul huruf G!'
+        },
+
+        // Tantangan 2: Tangkap Balon Udara Hutan (3 Soal)
+        {
+          stage: 2,
+          stageTitle: 'Tantangan 2: Tangkap Balon Hutan (1/3)',
+          word: 'PINTU',
+          emoji: '🚪',
+          answer: 'P',
+          choices: ['P', 'T', 'B'],
+          voice: 'Asyik! Sekarang lompat tangkap balon huruf ya {NAME}! Cari huruf depan dari kata... P... P... Pintu!'
+        },
+        {
+          stage: 2,
+          stageTitle: 'Tantangan 2: Tangkap Balon Hutan (2/3)',
+          word: 'TOPI',
+          emoji: '🧢',
+          answer: 'T',
+          choices: ['S', 'T', 'K'],
+          voice: 'Keren {NAME}! Benda yang dipakai di kepala saat panas... T... T... Topi! Tangkap balon huruf T!'
+        },
+        {
+          stage: 2,
+          stageTitle: 'Tantangan 2: Tangkap Balon Hutan (3/3)',
+          word: 'SEPATU',
+          emoji: '👟',
+          answer: 'S',
+          choices: ['R', 'L', 'S'],
+          voice: 'Bagus {NAME}! Benda yang dipakai di kaki ke sekolah... S... S... Sepatu! Lompat tangkap balon huruf S!'
+        },
+
+        // Tantangan 3: Masuk Pintu Gerbang Hutan (3 Soal)
+        {
+          stage: 3,
+          stageTitle: 'Tantangan 3: Pintu Gerbang Hutan (1/3)',
+          word: 'BUKU',
+          emoji: '📖',
+          answer: 'B',
+          choices: ['B', 'R', 'P'],
+          voice: 'Wah {NAME} sampai di gerbang hutan! Jalan masuk ke gerbang huruf depan dari kata... B... B... Buku!'
+        },
+        {
+          stage: 3,
+          stageTitle: 'Tantangan 3: Pintu Gerbang Hutan (2/3)',
+          word: 'RODA',
+          emoji: '🛞',
+          answer: 'R',
+          choices: ['L', 'R', 'M'],
+          voice: 'Mantap! Bentuknya bulat berputar pada sepeda... R... R... Roda! Jalan ke gerbang huruf R ya {NAME}!'
+        },
+        {
+          stage: 3,
+          stageTitle: 'Tantangan 3: Pintu Gerbang Hutan (3/3)',
+          word: 'LAMPU',
+          emoji: '💡',
+          answer: 'L',
+          choices: ['G', 'T', 'L'],
+          voice: 'Satu gerbang lagi menuju danau {NAME}! Benda yang menerangi kamar... L... L... Lampu! Masuk ke huruf L!'
+        },
+
+        // Tantangan 4: Danau Hutan Vokal Berbelok (A -> I -> U -> E -> O)
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal A (1/2)',
+          word: 'APEL',
+          emoji: '🍎',
+          answer: 'A',
+          choices: ['A', 'I', 'U'],
+          voice: 'Hore {NAME} naik perahu di danau hutan! Belokkan dan dayung maju perahumu ke huruf vokal A untuk kata... A... A... Apel!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal A (2/2)',
+          word: 'AYAM',
+          emoji: '🐔',
+          answer: 'A',
+          choices: ['E', 'A', 'O'],
+          voice: 'Keren {NAME}! Satu soal vokal A lagi ya! Hewan berkokok di pagi hari... A... A... Ayam! Dayung ke pelampung A!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal I (1/2)',
+          word: 'IKAN',
+          emoji: '🐟',
+          answer: 'I',
+          choices: ['U', 'I', 'A'],
+          voice: 'Vokal A selesai! Sekarang vokal I ya {NAME}! Hewan yang berenang di air... I... I... Ikan! Belok dan dayung ke huruf I!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal I (2/2)',
+          word: 'IBU',
+          emoji: '👩',
+          answer: 'I',
+          choices: ['I', 'O', 'E'],
+          voice: 'Bagus {NAME}! Satu lagi vokal I! Sosok yang sangat sayang sama kita di rumah... I... I... Ibu! Dayung ke huruf I!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal U (1/2)',
+          word: 'ULAR',
+          emoji: '🐍',
+          answer: 'U',
+          choices: ['A', 'E', 'U'],
+          voice: 'Mantap! Sekarang pindah ke vokal U ya {NAME}! Hewan panjang yang melata... U... U... Ular! Arahkan ke huruf U!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal U (2/2)',
+          word: 'UDANG',
+          emoji: '🦐',
+          answer: 'U',
+          choices: ['I', 'U', 'O'],
+          voice: 'Hebat {NAME}! Hewan laut yang suka melompat... U... U... Udang! Dayung perahu ke huruf U!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal E (1/2)',
+          word: 'ELANG',
+          emoji: '🦅',
+          answer: 'E',
+          choices: ['E', 'A', 'U'],
+          voice: 'Lanjut ke vokal E {NAME}! Burung gagah terbang tinggi di langit... E... E... Elang! Belok dan dayung ke huruf E!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal E (2/2)',
+          word: 'EMBER',
+          emoji: '🪣',
+          answer: 'E',
+          choices: ['O', 'I', 'E'],
+          voice: 'Pintar sekali {NAME}! Wadah untuk menampung air... E... E... Ember! Dayung perahu ke huruf E!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal O (1/2)',
+          word: 'OBAT',
+          emoji: '💊',
+          answer: 'O',
+          choices: ['A', 'O', 'U'],
+          voice: 'Terakhir vokal O {NAME}! Diminum supaya cepat sehat... O... O... Obat! Belok dan dayung ke huruf O!'
+        },
+        {
+          stage: 4,
+          stageTitle: 'Tantangan 4: Danau Vokal O (2/2)',
+          word: 'ORANGUTAN',
+          emoji: '🦧',
+          answer: 'O',
+          choices: ['E', 'I', 'O'],
+          voice: 'Soal terakhir menuju podium juara {NAME}! Hewan berbulu coklat di hutan... O... O... Orangutan! Dayung ke huruf O!'
+        }
+      ];
+
+      var gameApp = document.getElementById('gameApp');
+      var canvas = document.getElementById('gameCanvas');
+      var ctx = canvas.getContext('2d');
+
+      var hud = document.getElementById('hud');
+      var controls = document.getElementById('controls');
+      var landControls = document.getElementById('landControls');
+      var lakeControls = document.getElementById('lakeControls');
+      var startOverlay = document.getElementById('startOverlay');
+      var winOverlay = document.getElementById('winOverlay');
+      var feedbackToast = document.getElementById('feedbackToast');
+
+      var hudName = document.getElementById('hudName');
+      var hudScore = document.getElementById('hudScore');
+      var hudStep = document.getElementById('hudStep');
+      var clueEmoji = document.getElementById('clueEmoji');
+      var stageBadge = document.getElementById('stageBadge');
+      var wordTitle = document.getElementById('wordTitle');
+      var guideText = document.getElementById('guideText');
+      var nameInput = document.getElementById('playerNameInput');
+
+      var choiceBtns = [
+        document.getElementById('btnChoice0'),
+        document.getElementById('btnChoice1'),
+        document.getElementById('btnChoice2')
+      ];
+
+      var inputState = { left: false, right: false };
+
+      var game = {
+        screen: 'START',
+        playerName: 'Budi',
+        qIndex: 0,
+        score: 0,
+        muted: false,
+        time: 0,
+        worldX: 0,
+        charWorldX: 120,
+        charY: 0,
+        charVy: 0,
+        jumping: false,
+        facing: 1,
+        isMoving: false,
+        obstacles: [],
+        targets: [],
+        boatXRatio: 0.16,
+        boatLane: 1,
+        boatVisualLane: 1,
+        lakeCoins: [],
+        hitIdx: -1,
+        hitBounce: 0,
+        wrongCooldown: 0,
+        podiumAnim: 0,
+        confetti: [],
+        fireflies: [],
+        butterflies: [],
+        hitboxes: []
+      };
+
+      for (var f = 0; f < 24; f++) {
+        game.fireflies.push({
+          x: Math.random(),
+          y: 0.15 + Math.random() * 0.65,
+          r: 2 + Math.random() * 2.5,
+          speed: 0.2 + Math.random() * 0.5,
+          phase: Math.random() * 6.28
+        });
+      }
+      var bfColors = ['#facc15', '#38bdf8', '#f472b6', '#fb923c'];
+      for (var b = 0; b < 5; b++) {
+        game.butterflies.push({
+          x: 0.2 + b * 0.16,
+          y: 0.35 + (b % 3) * 0.12,
+          color: bfColors[b % bfColors.length],
+          phase: b * 1.4
+        });
+      }
+
+      var audioCtx = null;
+      var bgmInterval = null;
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (e) {}
+      }
+
+      function playNote(freq, dur, type, vol, delay) {
+        if (game.muted) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          var t0 = audioCtx.currentTime + (delay || 0);
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(vol || 0.08, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur);
+        } catch (e) {}
+      }
+
+      function playSFX(type) {
+        if (game.muted) return;
+        if (type === 'jump') {
+          playNote(340, 0.12, 'triangle', 0.11, 0);
+          playNote(540, 0.16, 'triangle', 0.11, 0.06);
+        } else if (type === 'step') {
+          playNote(180 + Math.random() * 40, 0.04, 'sine', 0.03, 0);
+        } else if (type === 'splash') {
+          playNote(240, 0.11, 'sine', 0.08, 0);
+          playNote(330, 0.13, 'triangle', 0.07, 0.05);
+        } else if (type === 'coin') {
+          playNote(988, 0.09, 'sine', 0.11, 0);
+          playNote(1319, 0.2, 'sine', 0.11, 0.07);
+        } else if (type === 'correct') {
+          playNote(523.25, 0.13, 'triangle', 0.13, 0);
+          playNote(659.25, 0.13, 'triangle', 0.13, 0.1);
+          playNote(783.99, 0.13, 'triangle', 0.13, 0.2);
+          playNote(1046.5, 0.32, 'triangle', 0.14, 0.3);
+        } else if (type === 'wrong') {
+          playNote(260, 0.16, 'sawtooth', 0.07, 0);
+          playNote(195, 0.24, 'sawtooth', 0.07, 0.14);
+        } else if (type === 'win') {
+          var notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          var times = [0, 0.14, 0.28, 0.42, 0.62, 0.78];
+          for (var i = 0; i < notes.length; i++) {
+            playNote(notes[i], 0.24, 'triangle', 0.14, times[i]);
+          }
+        }
+      }
+
+      function startMusic() {
+        if (bgmInterval) clearInterval(bgmInterval);
+        var notes = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1046, 880, 784, 659, 587];
+        var idx = 0;
+        bgmInterval = setInterval(function () {
+          if (game.muted || game.screen === 'START') return;
+          if (!document.getElementById('sec-game').classList.contains('active')) return;
+          playNote(notes[idx % notes.length], 0.22, 'sine', 0.02, 0);
+          idx++;
+        }, 440);
+      }
+
+      function speakGame(template) {
+        var msg = template.replace(/\{NAME\}/g, game.playerName);
+        guideText.textContent = msg;
+        if (game.muted) return;
+        window.mpiSpeak(msg);
+      }
+
+      function showToast(text, good) {
+        feedbackToast.textContent = text;
+        feedbackToast.style.borderColor = good ? '#22c55e' : '#f97316';
+        feedbackToast.style.color = good ? '#15803d' : '#c2410c';
+        feedbackToast.classList.remove('hidden');
+        setTimeout(function () {
+          feedbackToast.classList.add('hidden');
+        }, 1500);
+      }
+
+      function addConfetti(count) {
+        var palette = ['#f43f5e', '#facc15', '#38bdf8', '#4ade80', '#a855f7', '#fb923c'];
+        for (var i = 0; i < count; i++) {
+          game.confetti.push({
+            x: Math.random() * canvas.width,
+            y: -15 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 3,
+            vy: 2 + Math.random() * 3.5,
+            size: 7 + Math.random() * 6,
+            rot: Math.random() * 6.28,
+            vrot: (Math.random() - 0.5) * 0.14,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function setupStageWorld(q) {
+        game.charWorldX = 120;
+        game.worldX = 0;
+        game.charY = 0;
+        game.charVy = 0;
+        game.jumping = false;
+        game.facing = 1;
+        game.hitIdx = -1;
+        game.hitBounce = 0;
+        game.wrongCooldown = 0;
+
+        if (q.stage === 4) {
+          game.boatXRatio = 0.16;
+          game.boatLane = 1;
+          game.boatVisualLane = 1;
+          game.lakeCoins = [];
+          for (var lane = 0; lane < 3; lane++) {
+            for (var c = 0; c < 3; c++) {
+              game.lakeCoins.push({
+                lane: lane,
+                xRatio: 0.36 + c * 0.12,
+                taken: false
+              });
+            }
+          }
+        } else {
+          game.obstacles = [
+            { x: 265, type: 'rock', w: 34, h: 22 },
+            { x: 540, type: 'log', w: 36, h: 24 }
+          ];
+          game.targets = [
+            { idx: 0, x: 395, letter: q.choices[0] },
+            { idx: 1, x: 675, letter: q.choices[1] },
+            { idx: 2, x: 920, letter: q.choices[2] }
+          ];
+        }
+      }
+
+      function loadQuestion(idx) {
+        game.qIndex = idx;
+        game.screen = 'PLAY';
+        inputState.left = false;
+        inputState.right = false;
+
+        var q = QUESTIONS[idx];
+        hudName.textContent = game.playerName;
+        hudScore.textContent = game.score;
+        hudStep.textContent = (idx + 1) + ' / ' + QUESTIONS.length;
+        clueEmoji.textContent = q.emoji;
+        stageBadge.textContent = q.stageTitle;
+        wordTitle.textContent = 'Benda: ' + q.word + ' — Cari Huruf "' + q.answer + '"!';
+
+        for (var i = 0; i < 3; i++) {
+          choiceBtns[i].textContent = q.choices[i];
+        }
+
+        if (q.stage === 4) {
+          landControls.classList.add('hidden');
+          lakeControls.classList.remove('hidden');
+        } else {
+          lakeControls.classList.add('hidden');
+          landControls.classList.remove('hidden');
+        }
+
+        setupStageWorld(q);
+        speakGame(q.voice);
+      }
+
+      function evaluateChoice(choiceIdx) {
+        if (game.screen !== 'PLAY') return;
+        var q = QUESTIONS[game.qIndex];
+        var picked = q.choices[choiceIdx];
+
+        if (picked === q.answer) {
+          game.screen = 'ANSWER_ANIM';
+          inputState.left = false;
+          inputState.right = false;
+          game.hitIdx = choiceIdx;
+          game.hitBounce = 1.0;
+          game.score += 10;
+          hudScore.textContent = game.score;
+          playSFX('correct');
+          addConfetti(34);
+
+          showToast('Yeay! Benar "' + q.answer + '" untuk ' + q.word + '! ⭐', true);
+          speakGame('Hore! Pintar sekali {NAME}! Huruf ' + q.answer + ' untuk ' + q.word + '!');
+
+          setTimeout(function () {
+            if (game.qIndex + 1 < QUESTIONS.length) {
+              loadQuestion(game.qIndex + 1);
+            } else {
+              showWinPodium();
+            }
+          }, 2100);
+        } else {
+          if (game.wrongCooldown > 0) return;
+          game.wrongCooldown = 55;
+          playSFX('wrong');
+          showToast('Ups, itu huruf "' + picked + '". Coba cari huruf "' + q.answer + '"!', false);
+          speakGame('Belum tepat {NAME}, itu huruf ' + picked + '. Ayo gerakkan ke huruf awal dari kata ' + q.word + '!');
+        }
+      }
+
+      function showWinPodium() {
+        game.screen = 'WIN';
+        game.podiumAnim = 0;
+        inputState.left = false;
+        inputState.right = false;
+        hud.classList.add('hidden');
+        controls.classList.add('hidden');
+        winOverlay.classList.remove('hidden');
+
+        document.getElementById('winHeading').textContent = 'Selamat Juara 1, ' + game.playerName + '! 🏆';
+        document.getElementById('winSubtext').textContent =
+          game.playerName + ' berhasil menjelajahi hutan 3D dan meraih ' + game.score + ' bintang di Podium Juara 1!';
+
+        playSFX('win');
+        addConfetti(90);
+        speakGame('Selamat {NAME}! Kamu hebat sekali dan berhasil naik ke Podium Juara Satu! Hore!');
+      }
+
+      function startNewGame() {
+        unlockAudio();
+        var raw = (nameInput.value || '').trim();
+        game.playerName = raw.length > 0 ? raw : 'Budi';
+        game.score = 0;
+        game.confetti = [];
+
+        startOverlay.classList.add('hidden');
+        winOverlay.classList.add('hidden');
+        hud.classList.remove('hidden');
+        controls.classList.remove('hidden');
+
+        resizeGameCanvas();
+        startMusic();
+        loadQuestion(0);
+      }
+
+      function triggerJump() {
+        if (game.screen !== 'PLAY') return;
+        if (!game.jumping) {
+          game.jumping = true;
+          game.charVy = -15.6;
+          playSFX('jump');
+        }
+      }
+
+      function steerBoat(delta) {
+        if (game.screen !== 'PLAY') return;
+        var next = Math.max(0, Math.min(2, game.boatLane + delta));
+        if (next !== game.boatLane) {
+          game.boatLane = next;
+          playSFX('splash');
+        }
+      }
+
+      function bindHoldButton(btn, dirKey) {
+        function down(e) {
+          if (e) e.preventDefault();
+          unlockAudio();
+          inputState[dirKey] = true;
+          btn.classList.add('pressed');
+        }
+        function up(e) {
+          if (e) e.preventDefault();
+          inputState[dirKey] = false;
+          btn.classList.remove('pressed');
+        }
+        btn.addEventListener('mousedown', down);
+        btn.addEventListener('touchstart', down, { passive: false });
+        btn.addEventListener('mouseup', up);
+        btn.addEventListener('mouseleave', up);
+        btn.addEventListener('touchend', up);
+        btn.addEventListener('touchcancel', up);
+      }
+
+      bindHoldButton(document.getElementById('btnBack'), 'left');
+      bindHoldButton(document.getElementById('btnForward'), 'right');
+      bindHoldButton(document.getElementById('btnBoatBack'), 'left');
+      bindHoldButton(document.getElementById('btnBoatFwd'), 'right');
+
+      document.getElementById('btnJump').addEventListener('mousedown', function (e) {
+        e.preventDefault();
+        unlockAudio();
+        triggerJump();
+      });
+      document.getElementById('btnJump').addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        unlockAudio();
+        triggerJump();
+      }, { passive: false });
+
+      document.getElementById('btnSteerUp').addEventListener('click', function () {
+        unlockAudio();
+        steerBoat(-1);
+      });
+      document.getElementById('btnSteerDown').addEventListener('click', function () {
+        unlockAudio();
+        steerBoat(1);
+      });
+
+      document.getElementById('btnStart').addEventListener('click', startNewGame);
+      document.getElementById('btnRestart').addEventListener('click', startNewGame);
+
+      document.getElementById('btnRepeatVoice').addEventListener('click', function () {
+        unlockAudio();
+        var q = QUESTIONS[game.qIndex];
+        if (q) speakGame(q.voice);
+      });
+
+      document.getElementById('btnToggleAudio').addEventListener('click', function () {
+        game.muted = !game.muted;
+        this.textContent = game.muted ? '🔇 Suara: OFF' : '🎵 Suara: ON';
+        if (game.muted && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      });
+
+      choiceBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          unlockAudio();
+          var q = QUESTIONS[game.qIndex];
+          if (q && q.stage === 4) {
+            game.boatLane = idx;
+          }
+          evaluateChoice(idx);
+        });
+      });
+
+      canvas.addEventListener('click', function (e) {
+        if (game.screen !== 'PLAY') return;
+        var rect = canvas.getBoundingClientRect();
+        var mx = e.clientX - rect.left;
+        var my = e.clientY - rect.top;
+
+        for (var i = 0; i < game.hitboxes.length; i++) {
+          var hb = game.hitboxes[i];
+          if (mx >= hb.x && mx <= hb.x + hb.w && my >= hb.y && my <= hb.y + hb.h) {
+            unlockAudio();
+            var q = QUESTIONS[game.qIndex];
+            if (q && q.stage === 4) {
+              game.boatLane = hb.idx;
+            }
+            evaluateChoice(hb.idx);
+            return;
+          }
+        }
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (!document.getElementById('sec-game').classList.contains('active')) return;
+        if (game.screen === 'START') {
+          if (e.key === 'Enter') startNewGame();
+          return;
+        }
+        var q = QUESTIONS[game.qIndex];
+        if (!q) return;
+
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputState.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputState.right = true;
+
+        if (q.stage === 4) {
+          if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+            e.preventDefault();
+            steerBoat(-1);
+          }
+          if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+            e.preventDefault();
+            steerBoat(1);
+          }
+        } else {
+          if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+            e.preventDefault();
+            triggerJump();
+          }
+        }
+      });
+
+      window.addEventListener('keyup', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputState.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputState.right = false;
+      });
+
+      var stepSoundTimer = 0;
+
+      function updateGame() {
+        game.time += 0.03;
+        if (game.wrongCooldown > 0) game.wrongCooldown--;
+        if (game.hitBounce > 0) game.hitBounce = Math.max(0, game.hitBounce - 0.05);
+
+        if (game.screen !== 'PLAY') {
+          game.isMoving = false;
+          return;
+        }
+
+        var q = QUESTIONS[game.qIndex];
+        if (!q) return;
+
+        if (q.stage === 4) {
+          var boatSpeed = 0.0068;
+          game.isMoving = false;
+          if (inputState.right) {
+            game.boatXRatio = Math.min(0.76, game.boatXRatio + boatSpeed);
+            game.facing = 1;
+            game.isMoving = true;
+          }
+          if (inputState.left) {
+            game.boatXRatio = Math.max(0.12, game.boatXRatio - boatSpeed);
+            game.facing = -1;
+            game.isMoving = true;
+          }
+
+          if (game.isMoving) {
+            stepSoundTimer++;
+            if (stepSoundTimer % 18 === 0) playSFX('splash');
+          }
+
+          for (var c = 0; c < game.lakeCoins.length; c++) {
+            var coin = game.lakeCoins[c];
+            if (!coin.taken && coin.lane === game.boatLane && Math.abs(game.boatXRatio - coin.xRatio) < 0.045) {
+              coin.taken = true;
+              game.score += 2;
+              hudScore.textContent = game.score;
+              playSFX('coin');
+            }
+          }
+
+          if (game.boatXRatio >= 0.71) {
+            var chosenLane = game.boatLane;
+            if (q.choices[chosenLane] !== q.answer) {
+              game.boatXRatio = 0.56;
+            }
+            evaluateChoice(chosenLane);
+          }
+        } else {
+          var speed = 4.5;
+          game.isMoving = false;
+
+          if (inputState.right) {
+            game.charWorldX += speed;
+            game.facing = 1;
+            game.isMoving = true;
+          }
+          if (inputState.left) {
+            game.charWorldX = Math.max(60, game.charWorldX - speed);
+            game.facing = -1;
+            game.isMoving = true;
+          }
+          game.charWorldX = Math.min(1040, game.charWorldX);
+
+          if (game.isMoving && !game.jumping) {
+            stepSoundTimer++;
+            if (stepSoundTimer % 14 === 0) playSFX('step');
+          }
+
+          if (game.jumping) {
+            game.charY += game.charVy;
+            game.charVy += 0.82;
+            if (game.charY >= 0) {
+              game.charY = 0;
+              game.charVy = 0;
+              game.jumping = false;
+            }
+          }
+
+          // Interaksi rintangan alami hutan (Batu Berlumut & Batang Kayu)
+          // Jika anak menabrak tanpa melompat, karakter otomatis melompat ringan melewati rintangan agar anak PAUD tidak tersangkut
+          for (var o = 0; o < game.obstacles.length; o++) {
+            var obs = game.obstacles[o];
+            var dx = Math.abs(game.charWorldX - obs.x);
+            if (dx < obs.w * 0.6 && game.charY > -obs.h) {
+              if (!game.jumping) {
+                game.jumping = true;
+                game.charVy = -11.5;
+                playSFX('jump');
+              }
+            }
+          }
+
+          for (var t = 0; t < game.targets.length; t++) {
+            var tgt = game.targets[t];
+            var dist = Math.abs(game.charWorldX - tgt.x);
+
+            if (q.stage === 1) {
+              if (dist < 44 && game.charY < -52) {
+                game.charVy = 3.5;
+                evaluateChoice(tgt.idx);
+                break;
+              }
+            } else if (q.stage === 2) {
+              if (dist < 46 && game.charY < -55) {
+                evaluateChoice(tgt.idx);
+                break;
+              }
+            } else if (q.stage === 3) {
+              if (dist < 30 && game.charY > -45) {
+                evaluateChoice(tgt.idx);
+                break;
+              }
+            }
+          }
+
+          var desiredCam = Math.max(0, Math.min(1150 - canvas.width, game.charWorldX - canvas.width * 0.28));
+          game.worldX += (desiredCam - game.worldX) * 0.12;
+        }
+      }
+
+      function resizeGameCanvas() {
+        var rect = gameApp.getBoundingClientRect();
+        canvas.width = rect.width > 0 ? rect.width : window.innerWidth;
+        canvas.height = rect.height > 0 ? rect.height : (window.innerHeight - 64);
+      }
+      window.addEventListener('resize', resizeGameCanvas);
+      resizeGameCanvas();
+
+      function roundBox(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawRealisticTree3D(x, groundY, scale, variant) {
+        ctx.save();
+        ctx.translate(x, groundY);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = 'rgba(10, 46, 24, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(8, 2, 58, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        var trunkGrad = ctx.createLinearGradient(-18, 0, 20, 0);
+        trunkGrad.addColorStop(0, '#854d0e');
+        trunkGrad.addColorStop(0.35, '#713f12');
+        trunkGrad.addColorStop(1, '#3f2209');
+
+        ctx.fillStyle = trunkGrad;
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.quadraticCurveTo(-13, -65, -14, -145);
+        ctx.lineTo(14, -145);
+        ctx.quadraticCurveTo(13, -65, 24, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#5c3310';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-4, -110);
+        ctx.quadraticCurveTo(-28, -130, -42, -148);
+        ctx.moveTo(4, -118);
+        ctx.quadraticCurveTo(30, -138, 45, -152);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(28, 14, 3, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-5, -12);
+        ctx.lineTo(-4, -115);
+        ctx.moveTo(4, -8);
+        ctx.lineTo(6, -125);
+        ctx.stroke();
+
+        var puffs = variant === 0
+          ? [
+              { dx: -44, dy: -152, r: 44, c1: '#14532d', c2: '#166534' },
+              { dx: 44, dy: -150, r: 42, c1: '#14532d', c2: '#15803d' },
+              { dx: 0, dy: -188, r: 54, c1: '#15803d', c2: '#22c55e' },
+              { dx: -26, dy: -168, r: 40, c1: '#16a34a', c2: '#4ade80' },
+              { dx: 24, dy: -166, r: 38, c1: '#15803d', c2: '#22c55e' }
+            ]
+          : [
+              { dx: -48, dy: -146, r: 40, c1: '#064e3b', c2: '#065f46' },
+              { dx: 46, dy: -144, r: 42, c1: '#064e3b', c2: '#047857' },
+              { dx: 0, dy: -194, r: 50, c1: '#047857', c2: '#10b981' },
+              { dx: -20, dy: -172, r: 42, c1: '#059669', c2: '#34d399' },
+              { dx: 22, dy: -170, r: 38, c1: '#047857', c2: '#10b981' }
+            ];
+
+        for (var i = 0; i < puffs.length; i++) {
+          var p = puffs[i];
+          var g = ctx.createRadialGradient(p.dx - p.r * 0.3, p.dy - p.r * 0.3, p.r * 0.15, p.dx, p.dy, p.r);
+          g.addColorStop(0, p.c2);
+          g.addColorStop(1, p.c1);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawForestDetail(x, y, scale, kind) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+
+        if (kind === 0) {
+          var angles = [-0.9, -0.45, 0, 0.45, 0.9];
+          for (var a = 0; a < angles.length; a++) {
+            ctx.save();
+            ctx.rotate(angles[a]);
+            ctx.fillStyle = a % 2 === 0 ? '#16a34a' : '#15803d';
+            ctx.beginPath();
+            ctx.ellipse(0, -18, 7, 20, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else {
+          ctx.fillStyle = '#fef3c7';
+          roundBox(-5, -16, 10, 16, 3);
+          ctx.fill();
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.arc(0, -16, 15, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-6, -21, 2.5, 0, Math.PI * 2);
+          ctx.arc(4, -23, 3, 0, Math.PI * 2);
+          ctx.arc(1, -18, 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawForestBackdrop(w, h, horizonY, camX) {
+        var sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#0ea5e9');
+        sky.addColorStop(0.55, '#bae6fd');
+        sky.addColorStop(1, '#dcfce7');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, horizonY + 10);
+
+        var sunX = w * 0.82;
+        var sunY = h * 0.14;
+        var sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 130);
+        sunGlow.addColorStop(0, 'rgba(254, 249, 195, 0.95)');
+        sunGlow.addColorStop(0.4, 'rgba(253, 224, 71, 0.35)');
+        sunGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = sunGlow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(254, 252, 232, 0.11)';
+        for (var r = 0; r < 4; r++) {
+          var rx = w * (0.2 + r * 0.22) - ((camX * 0.05) % 120);
+          ctx.beginPath();
+          ctx.moveTo(rx, 0);
+          ctx.lineTo(rx + 65, 0);
+          ctx.lineTo(rx - 90, horizonY);
+          ctx.lineTo(rx - 180, horizonY);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        for (var mx = -100; mx <= w + 200; mx += 160) {
+          var shift = (camX * 0.08) % 320;
+          var peak = horizonY - 95 - Math.sin((mx + shift) * 0.012) * 38;
+          ctx.lineTo(mx - shift, peak);
+        }
+        ctx.lineTo(w + 200, horizonY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#15803d';
+        var farSpacing = 130;
+        var farStart = -((camX * 0.22) % farSpacing) - farSpacing;
+        for (var fx = farStart; fx < w + farSpacing; fx += farSpacing) {
+          ctx.beginPath();
+          ctx.arc(fx, horizonY - 12, 68, Math.PI, 0);
+          ctx.arc(fx + 55, horizonY - 4, 56, Math.PI, 0);
+          ctx.fill();
+        }
+
+        var midSpacing = 240;
+        var midStart = -((camX * 0.48) % midSpacing) - midSpacing;
+        var idx = 0;
+        for (var tx = midStart; tx < w + midSpacing; tx += midSpacing) {
+          drawRealisticTree3D(tx, horizonY + 4, 0.78, idx % 2);
+          idx++;
+        }
+
+        var mist = ctx.createLinearGradient(0, horizonY - 55, 0, horizonY + 12);
+        mist.addColorStop(0, 'rgba(236, 253, 245, 0)');
+        mist.addColorStop(1, 'rgba(236, 253, 245, 0.42)');
+        ctx.fillStyle = mist;
+        ctx.fillRect(0, horizonY - 55, w, 67);
+      }
+
+      function drawAtmosphereParticles(w, h) {
+        for (var i = 0; i < game.fireflies.length; i++) {
+          var f = game.fireflies[i];
+          var fx = ((f.x * w + Math.sin(game.time * f.speed + f.phase) * 28) + w) % w;
+          var fy = f.y * h + Math.cos(game.time * 1.4 + f.phase) * 14;
+          var alpha = 0.35 + Math.sin(game.time * 3 + f.phase) * 0.3;
+          ctx.fillStyle = 'rgba(254, 240, 138, ' + Math.max(0.1, alpha) + ')';
+          ctx.beginPath();
+          ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (var b = 0; b < game.butterflies.length; b++) {
+          var bf = game.butterflies[b];
+          var bx = ((bf.x * w + Math.sin(game.time * 0.8 + bf.phase) * 55) + w) % w;
+          var by = bf.y * h + Math.sin(game.time * 2.6 + bf.phase) * 18;
+          var flap = Math.abs(Math.sin(game.time * 12 + bf.phase));
+
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.fillStyle = bf.color;
+          ctx.beginPath();
+          ctx.ellipse(-4 * flap, -3, 6 * flap + 2, 4, -0.4, 0, Math.PI * 2);
+          ctx.ellipse(4 * flap, -3, 6 * flap + 2, 4, 0.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function drawHero3D(x, y, scale, facing, moving, cheering) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * facing, scale);
+
+        var swing = moving ? Math.sin(game.time * 14) * 10 : 0;
+        var armY = cheering ? -22 + Math.sin(game.time * 10) * 6 : -swing * 0.65;
+
+        ctx.fillStyle = '#1e3a8a';
+        roundBox(-13 + swing * 0.5, -24, 10, 24, 4);
+        ctx.fill();
+        roundBox(3 - swing * 0.5, -24, 10, 24, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#92400e';
+        roundBox(-15 + swing * 0.5, -7, 14, 8, 4);
+        ctx.fill();
+        roundBox(2 - swing * 0.5, -7, 14, 8, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#f59e0b';
+        roundBox(-22, -50, 10, 22, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#ef4444';
+        roundBox(-16, -52, 32, 30, 9);
+        ctx.fill();
+        ctx.fillStyle = '#2563eb';
+        roundBox(-13, -40, 26, 18, 5);
+        ctx.fill();
+
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(-6, -34, 2.6, 0, Math.PI * 2);
+        ctx.arc(6, -34, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(-19, -38 + armY, 6, 0, Math.PI * 2);
+        ctx.arc(19, -38 + armY, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(0, -68, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(0, -72, 18, Math.PI, 0);
+        ctx.fill();
+        roundBox(-18, -76, 40, 6, 3);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(7, -68, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#9a3412';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(6, -63, 5.5, 0.1 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawLandForestScene(w, h, q) {
+        var groundY = h * 0.72;
+        drawForestBackdrop(w, h, groundY, game.worldX);
+
+        var earthGrad = ctx.createLinearGradient(0, groundY, 0, h);
+        earthGrad.addColorStop(0, '#16a34a');
+        earthGrad.addColorStop(0.14, '#15803d');
+        earthGrad.addColorStop(0.16, '#92400e');
+        earthGrad.addColorStop(0.55, '#78350f');
+        earthGrad.addColorStop(1, '#451a03');
+        ctx.fillStyle = earthGrad;
+        ctx.fillRect(0, groundY - 6, w, h - groundY + 6);
+
+        ctx.fillStyle = '#b45309';
+        ctx.fillRect(0, groundY + 6, w, 24);
+
+        ctx.fillStyle = '#78350f';
+        var step = 75;
+        var off = -(game.worldX % step);
+        for (var gx = off - step; gx < w + step; gx += step) {
+          ctx.beginPath();
+          ctx.ellipse(gx + 22, groundY + 18, 12, 4, 0, 0, Math.PI * 2);
+          ctx.ellipse(gx + 54, groundY + 24, 8, 3, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        var decStep = 190;
+        var decStart = -((game.worldX * 0.92) % decStep) - decStep;
+        var dIdx = 0;
+        for (var dx = decStart; dx < w + decStep; dx += decStep) {
+          drawForestDetail(dx, groundY + 4, 0.95, dIdx % 2);
+          dIdx++;
+        }
+
+        for (var o = 0; o < game.obstacles.length; o++) {
+          var obs = game.obstacles[o];
+          var sx = obs.x - game.worldX;
+          if (sx < -80 || sx > w + 80) continue;
+
+          if (obs.type === 'rock') {
+            // Batu kecil berlumut 3D yang mudah dilompati
+            var rg = ctx.createRadialGradient(sx - 6, groundY - 16, 4, sx, groundY - 12, 22);
+            rg.addColorStop(0, '#94a3b8');
+            rg.addColorStop(1, '#475569');
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.arc(sx, groundY - 6, 18, Math.PI, 0);
+            ctx.fill();
+
+            // Lumut hijau di atas batu
+            ctx.fillStyle = '#22c55e';
+            ctx.beginPath();
+            ctx.arc(sx - 3, groundY - 15, 11, Math.PI, 0);
+            ctx.fill();
+          } else {
+            // Batang pohon tumbang rendah 3D yang mudah dilompati
+            ctx.fillStyle = '#713f12';
+            roundBox(sx - 20, groundY - 22, 40, 22, 7);
+            ctx.fill();
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.arc(sx + 14, groundY - 11, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(sx + 14, groundY - 11, 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        game.hitboxes = [];
+        for (var t = 0; t < game.targets.length; t++) {
+          var tgt = game.targets[t];
+          var tx = tgt.x - game.worldX;
+          var isHit = game.hitIdx === tgt.idx;
+          var bounce = isHit ? -Math.sin(game.hitBounce * Math.PI) * 26 : Math.sin(game.time * 3 + t) * 5;
+
+          if (q.stage === 1) {
+            var bs = 64;
+            var by = groundY - 146 + bounce;
+
+            ctx.fillStyle = '#b45309';
+            roundBox(tx - bs / 2 + 6, by - 5, bs, bs, 12);
+            ctx.fill();
+
+            ctx.fillStyle = isHit ? '#22c55e' : '#facc15';
+            roundBox(tx - bs / 2, by, bs, bs, 12);
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            ctx.fillStyle = isHit ? '#ffffff' : '#78350f';
+            ctx.font = '900 32px Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tgt.letter, tx, by + bs / 2 + 2);
+
+            game.hitboxes.push({ idx: tgt.idx, x: tx - 36, y: by - 8, w: 72, h: 76 });
+          } else if (q.stage === 2) {
+            var balY = groundY - 160 + Math.sin(game.time * 2.5 + t * 1.3) * 12 + bounce;
+            var colors = ['#f43f5e', '#8b5cf6', '#0ea5e9'];
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(tx, balY + 34);
+            ctx.lineTo(tx, balY + 78);
+            ctx.stroke();
+
+            ctx.fillStyle = isHit ? '#22c55e' : colors[t];
+            ctx.beginPath();
+            ctx.ellipse(tx, balY, 31, 37, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 30px Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tgt.letter, tx, balY + 2);
+
+            game.hitboxes.push({ idx: tgt.idx, x: tx - 35, y: balY - 38, w: 70, h: 80 });
+          } else if (q.stage === 3) {
+            var gw = 66;
+            var gh = 100;
+            var gy = groundY - gh + bounce * 0.35;
+
+            ctx.fillStyle = '#3f2209';
+            roundBox(tx - gw / 2 - 6, gy - 6, gw + 12, gh + 6, 24);
+            ctx.fill();
+
+            ctx.fillStyle = isHit ? '#22c55e' : '#854d0e';
+            roundBox(tx - gw / 2, gy, gw, gh, 20);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#fbbf24';
+            ctx.stroke();
+
+            ctx.fillStyle = '#fef08a';
+            roundBox(tx - 22, gy + 16, 44, 42, 9);
+            ctx.fill();
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '900 28px Segoe UI, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(tgt.letter, tx, gy + 38);
+
+            game.hitboxes.push({ idx: tgt.idx, x: tx - 38, y: gy - 6, w: 76, h: gh + 8 });
+          }
+        }
+
+        var heroScreenX = game.charWorldX - game.worldX;
+        var shadowScale = Math.max(0.45, 1 + game.charY / 220);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(heroScreenX, groundY + 4, 24 * shadowScale, 7 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawHero3D(heroScreenX, groundY + game.charY, 1.0, game.facing, game.isMoving, game.screen === 'ANSWER_ANIM');
+
+        var fgSpacing = 620;
+        var fgStart = -((game.worldX * 1.35) % fgSpacing) - 120;
+        for (var fgx = fgStart; fgx < w + fgSpacing; fgx += fgSpacing) {
+          drawRealisticTree3D(fgx, h + 15, 1.38, 0);
+        }
+
+        drawAtmosphereParticles(w, h);
+      }
+
+      function drawLakeForestScene(w, h, q) {
+        var lakeTop = h * 0.43;
+        var lakeBottom = h * 0.85;
+
+        drawForestBackdrop(w, h, lakeTop, game.boatXRatio * 240);
+
+        var water = ctx.createLinearGradient(0, lakeTop, 0, h);
+        water.addColorStop(0, '#38bdf8');
+        water.addColorStop(0.45, '#0284c7');
+        water.addColorStop(1, '#0c4a6e');
+        ctx.fillStyle = water;
+        ctx.fillRect(0, lakeTop, w, h - lakeTop);
+
+        ctx.fillStyle = 'rgba(20, 83, 45, 0.25)';
+        ctx.fillRect(0, lakeTop, w, 24);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 2;
+        for (var r = 0; r < 10; r++) {
+          var rx = ((r * 140 + game.time * 22) % (w + 100)) - 50;
+          var ry = lakeTop + 25 + (r % 5) * ((lakeBottom - lakeTop) * 0.17);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + 42, ry);
+          ctx.stroke();
+        }
+
+        var startX = w * 0.16;
+        var startY = (lakeTop + lakeBottom) * 0.52;
+        var endX = w * 0.78;
+        var laneYs = [
+          lakeTop + (lakeBottom - lakeTop) * 0.2,
+          lakeTop + (lakeBottom - lakeTop) * 0.52,
+          lakeTop + (lakeBottom - lakeTop) * 0.84
+        ];
+
+        game.hitboxes = [];
+
+        for (var lane = 0; lane < 3; lane++) {
+          var targetY = laneYs[lane];
+          var isSelected = game.boatLane === lane;
+
+          ctx.strokeStyle = isSelected ? 'rgba(254, 240, 138, 0.92)' : 'rgba(255, 255, 255, 0.36)';
+          ctx.lineWidth = isSelected ? 11 : 6;
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo((startX + endX) * 0.5, targetY, endX, targetY);
+          ctx.stroke();
+
+          var bobY = targetY + Math.sin(game.time * 3 + lane) * 4;
+          var isHit = game.hitIdx === lane;
+
+          ctx.fillStyle = '#ea580c';
+          ctx.beginPath();
+          ctx.ellipse(endX, bobY + 18, 36, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = isHit ? '#22c55e' : (isSelected ? '#facc15' : '#ffffff');
+          roundBox(endX - 28, bobY - 28, 56, 50, 14);
+          ctx.fill();
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = '#0369a1';
+          ctx.stroke();
+
+          ctx.fillStyle = isHit ? '#ffffff' : '#0f172a';
+          ctx.font = '900 30px Segoe UI, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(q.choices[lane], endX, bobY - 2);
+
+          game.hitboxes.push({ idx: lane, x: endX - 38, y: bobY - 34, w: 76, h: 68 });
+        }
+
+        for (var c = 0; c < game.lakeCoins.length; c++) {
+          var coin = game.lakeCoins[c];
+          if (coin.taken) continue;
+          var cx = w * coin.xRatio;
+          var cy = laneYs[coin.lane] - 6 + Math.sin(game.time * 4 + c) * 3;
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+        game.boatVisualLane += (game.boatLane - game.boatVisualLane) * 0.16;
+        var tProgress = Math.max(0, Math.min(1, (game.boatXRatio - 0.16) / (0.76 - 0.16)));
+        var boatX = w * game.boatXRatio;
+        var targetLaneY = laneYs[0] + (laneYs[2] - laneYs[0]) * (game.boatVisualLane / 2);
+        var boatY = startY + (targetLaneY - startY) * Math.min(1, tProgress * 1.45) + Math.sin(game.time * 4) * 3;
+
+        drawHero3D(boatX, boatY - 4, 0.82, game.facing, false, game.screen === 'ANSWER_ANIM');
+
+        var boatGrad = ctx.createLinearGradient(0, boatY - 8, 0, boatY + 20);
+        boatGrad.addColorStop(0, '#b45309');
+        boatGrad.addColorStop(1, '#451a03');
+        ctx.fillStyle = boatGrad;
+        ctx.beginPath();
+        ctx.moveTo(boatX - 50, boatY - 8);
+        ctx.lineTo(boatX + 54, boatY - 8);
+        ctx.lineTo(boatX + 36, boatY + 19);
+        ctx.lineTo(boatX - 36, boatY + 19);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.stroke();
+
+        var paddleAngle = game.isMoving ? Math.sin(game.time * 14) * 0.55 : 0.2;
+        ctx.save();
+        ctx.translate(boatX, boatY + 2);
+        ctx.rotate(paddleAngle);
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(-10, 26);
+        ctx.stroke();
+        ctx.restore();
+
+        drawAtmosphereParticles(w, h);
+      }
+
+      function drawWinPodiumScene(w, h) {
+        var floorY = h * 0.72;
+        var cx = w * 0.5;
+
+        drawForestBackdrop(w, h, floorY, 0);
+
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(0, floorY, w, h - floorY);
+
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.moveTo(cx - 175, floorY);
+        ctx.lineTo(cx + 175, floorY);
+        ctx.lineTo(cx + 260, h);
+        ctx.lineTo(cx - 260, h);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#cbd5e1';
+        roundBox(cx - 148, floorY - 64, 86, 64, 10);
+        ctx.fill();
+        ctx.fillStyle = '#334155';
+        ctx.font = '900 26px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('2', cx - 105, floorY - 26);
+
+        ctx.fillStyle = '#fdba74';
+        roundBox(cx + 62, floorY - 48, 86, 48, 10);
+        ctx.fill();
+        ctx.fillStyle = '#7c2d12';
+        ctx.fillText('3', cx + 105, floorY - 18);
+
+        var gold = ctx.createLinearGradient(0, floorY - 112, 0, floorY);
+        gold.addColorStop(0, '#fde047');
+        gold.addColorStop(1, '#d97706');
+        ctx.fillStyle = gold;
+        roundBox(cx - 60, floorY - 112, 120, 112, 14);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 44px Segoe UI, sans-serif';
+        ctx.fillText('1', cx, floorY - 44);
+
+        ctx.font = '46px sans-serif';
+        ctx.fillText('🏆', cx + 38, floorY - 126);
+
+        game.podiumAnim = Math.min(1, game.podiumAnim + 0.015);
+        var hx, hy, walk;
+        if (game.podiumAnim < 0.65) {
+          var t1 = game.podiumAnim / 0.65;
+          hx = w * 0.14 + (cx - 16 - w * 0.14) * t1;
+          hy = floorY;
+          walk = true;
+        } else {
+          var t2 = (game.podiumAnim - 0.65) / 0.35;
+          hx = cx - 16;
+          hy = floorY - 112 * t2 - Math.sin(t2 * Math.PI) * 32;
+          walk = false;
+        }
+
+        drawHero3D(hx, hy, 1.0, 1, walk, game.podiumAnim >= 0.95);
+      }
+
+      function drawConfetti() {
+        for (var i = game.confetti.length - 1; i >= 0; i--) {
+          var c = game.confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vrot;
+
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+          ctx.restore();
+
+          if (c.y > canvas.height + 25) {
+            if (game.screen === 'WIN') {
+              c.y = -15;
+              c.x = Math.random() * canvas.width;
+            } else {
+              game.confetti.splice(i, 1);
+            }
+          }
+        }
+      }
+
+      function mainLoop() {
+        if (document.getElementById('sec-game').classList.contains('active')) {
+          var w = canvas.width;
+          var h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          updateGame();
+
+          var q = QUESTIONS[game.qIndex] || QUESTIONS[0];
+          if (game.screen === 'WIN') {
+            drawWinPodiumScene(w, h);
+          } else if (game.screen !== 'START' && q.stage === 4) {
+            drawLakeForestScene(w, h, q);
+          } else {
+            drawLandForestScene(w, h, q);
+          }
+
+          drawConfetti();
+        }
+        requestAnimationFrame(mainLoop);
+      }
+
+      updateStoryUI();
+      requestAnimationFrame(mainLoop);
+    })();
+  </script>
+</body>
+</html>
